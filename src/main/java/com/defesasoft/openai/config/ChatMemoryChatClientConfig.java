@@ -1,6 +1,7 @@
 package com.defesasoft.openai.config;
 
 import com.defesasoft.openai.advisor.TokenUsageAuditAdvisor;
+import com.defesasoft.openai.model.rag.PIIMaskingDocumentPostProcessor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
@@ -49,7 +50,8 @@ public class ChatMemoryChatClientConfig {
                 .documentRetriever(VectorStoreDocumentRetriever.builder().vectorStore(vectorStore)
                                 .topK(3) //Numero max de documentos que la operacion de busqueda puede tener en cuenta, preferiblemente 3 o 5
                                 .similarityThreshold(0.5) //Umbral de similitud para filtrar
-                                .build()
-                ).build();
+                                .build())
+                .documentPostProcessors(PIIMaskingDocumentPostProcessor.builder()) // Post procesamiento para enmascarar información sensible (PII) en los documentos recuperados
+                .build();
     }
 }
